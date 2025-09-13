@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Security Awareness — Simulation Result</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#0a66c2; --muted:#6b7280;
+      --success:#0f9d58; --warn:#d97706;
+    }
+    body{font-family:Inter,system-ui,Segoe UI,Arial; margin:0; background:var(--bg); color:#0b1220;}
+    .wrap{max-width:900px;margin:36px auto;padding:20px;}
+    .card{background:var(--card);border-radius:12px;padding:22px;box-shadow:0 6px 18px rgba(10,10,20,0.06);}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#e6f0ff,#f2fbff);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    h1{margin:0;font-size:20px}
+    p.lead{color:var(--muted);margin:6px 0 18px}
+    .notice{padding:14px;border-radius:8px;background:#fff7ed;border:1px solid rgba(217,125,6,0.12);color:var(--warn);display:flex;gap:12px;align-items:flex-start}
+    .meta{margin-top:14px;color:var(--muted);font-size:13px}
+    .tips{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .tip{background:#f8fafc;padding:12px;border-radius:8px;border:1px solid rgba(11,18,32,0.03)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+    .small{font-size:13px;color:var(--muted)}
+    .quiz{margin-top:18px}
+    .quiz .q{margin-bottom:12px}
+    .result{margin-top:12px;padding:12px;border-radius:8px;background:#effaf0;border:1px solid rgba(15,157,88,0.08);color:var(--success)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media(max-width:680px){ .tips{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+      <header>
+        <div class="logo">SA</div>
+        <div>
+          <h1 id="title">Security Awareness — Simulated Phishing Click</h1>
+          <p class="lead">This page is part of a phishing simulation and training exercise. No credentials were collected.</p>
+        </div>
+      </header>
+
+      <div class="notice" id="notice">
+        <div style="font-weight:700">Simulation detected</div>
+        <div class="small" id="notice-text">You clicked a simulated phishing link. This is a safe training page — nothing harmful happened.</div>
+      </div>
+
+      <div class="meta" id="meta"></div>
+
+      <section class="tips" aria-label="What to look for">
+        <div class="tip">
+          <strong>What gave this away?</strong>
+          <ul id="indicators">
+            <li>Urgent language (e.g. "verify", "within 24 hours")</li>
+            <li>Link text that differs from the real link</li>
+            <li>Sender address or domain that looks similar but is not official</li>
+          </ul>
+        </div>
+
+        <div class="tip">
+          <strong>Immediate steps</strong>
+          <ol style="padding-left:18px;margin:0">
+            <li>Do not enter passwords on unfamiliar pages.</li>
+            <li>Report the message to your IT/security team.</li>
+            <li>Change passwords only via your official account portal (not through email links).</li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="quiz" aria-label="Quick quiz">
+        <h3 style="margin-top:18px;margin-bottom:8px">Quick knowledge check</h3>
+        <div class="q">
+          <label class="small"><strong>1.</strong> True or False — If an email asks you to "verify" your account immediately, you should always follow the link.</label><br>
+          <select id="q1" aria-label="question1">
+            <option value="">Select</option>
+            <option value="false">False</option>
+            <option value="true">True</option>
+          </select>
+        </div>
+
+        <div class="q">
+          <label class="small"><strong>2.</strong> Which indicator is most suspicious? (choose one)</label><br>
+          <select id="q2" aria-label="question2">
+            <option value="">Select</option>
+            <option value="display_mismatch">Displayed link text and href differ</option>
+            <option value="internal">Email from internal @company.example</option>
+            <option value="meeting">Email about a scheduled meeting</option>
+          </select>
+        </div>
+
+        <div class="q">
+          <label class="small"><strong>3.</strong> After clicking, who should you notify?</label><br>
+          <select id="q3" aria-label="question3">
+            <option value="">Select</option>
+            <option value="it">IT / Security team</option>
+            <option value="sender">The sender by replying</option>
+            <option value="ignore">Ignore it</option>
+          </select>
+        </div>
+
+        <button id="submitQuiz" class="btn" style="margin-top:10px">Submit answers</button>
+        <div id="quizResult" class="small" style="margin-top:8px"></div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <a href="mailto:security@example.com?subject=Simulated%20Phish%20Report" class="btn" style="background:#0b74da">Report this message</a>
+        <a href="https://intranet.company.example/security-awareness" class="small" target="_blank" rel="noopener">Learn more about phishing</a>
+      </div>
+
+      <footer>
+        <div class="small">If you are testing this simulation as an instructor: use query parameters <code>?campaign=...&user=...</code> to identify clicks. See notes below.</div>
+      </footer>
+    </div>
+
+    <div style="margin-top:12px" class="card small">
+      <strong>Instructor notes (do not display to users)</strong>
+      <ol>
+        <li>To identify campaign/user: append <code>?campaign=CAMPAIGN_ID&user=USER_ID</code> to the landing URL.</li>
+        <li>Server-side logging (access logs) is the preferred way to record clicks. Example test link:
+            <br><code>https://your-training.example/landing.html?campaign=phish_ms365_realLang_01&user=musharraf</code>
+        </li>
+        <li>If you want two-way reporting, host a controlled endpoint and <em>only</em> enable the commented fetch below. Ensure privacy compliance and avoid collecting sensitive user input (no passwords).</li>
+      </ol>
+    </div>
+  </div>
+
+<script>
+  // === Read URL params and display meta (safe, client-side only) ===
+  function getParams() {
+    const params = {};
+    const qs = new URLSearchParams(window.location.search);
+    for (const [k,v] of qs.entries()) params[k]=v;
+    return params;
+  }
+
+  const params = getParams();
+  const meta = document.getElementById('meta');
+  const noticeText = document.getElementById('notice-text');
+  if (params.campaign || params.user) {
+    meta.innerHTML = '<strong>Campaign:</strong> ' + (params.campaign || 'N/A') +
+      ' &nbsp; &nbsp; <strong>User:</strong> ' + (params.user || 'N/A') +
+      '<div class="small" style="margin-top:6px">Time: ' + new Date().toLocaleString() + '</div>';
+    noticeText.textContent = 'You clicked a simulated phishing link for the campaign "' + (params.campaign || 'unknown') + '". This is a safe training page — no credentials were captured.';
+  } else {
+    meta.textContent = 'No campaign or user info provided in URL.';
+  }
+
+  // Optional: record click to console (instructor can enable server-side collection)
+  console.info('Simulated-phish click', {campaign: params.campaign || null, user: params.user || null, ts: new Date().toISOString()});
+
+  // === QUIZ logic (client-only) ===
+  document.getElementById('submitQuiz').addEventListener('click', function(){
+    const q1 = document.getElementById('q1').value;
+    const q2 = document.getElementById('q2').value;
+    const q3 = document.getElementById('q3').value;
+    const resDiv = document.getElementById('quizResult');
+    if (!q1 || !q2 || !q3) { resDiv.textContent = 'Please answer all questions.'; return; }
+    let score = 0;
+    if (q1 === 'false') score++;
+    if (q2 === 'display_mismatch') score++;
+    if (q3 === 'it') score++;
+    resDiv.innerHTML = '<div class="result">You scored ' + score + ' / 3. ' +
+        (score === 3 ? 'Great — you identified the key signs.' : 'Review the indicators above to improve your detection.') +
+        '</div>';
+  });
+
+  // === OPTIONAL: send click event to instructor endpoint (COMMENTED OUT) ===
+  /*
+  // WARNING: only enable this if you host and control the endpoint, and you DO NOT collect any sensitive data.
+  if (false) {
+    fetch('https://your-server.example/api/sim-click', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({campaign: params.campaign || null, user: params.user || null, ts: new Date().toISOString()})
+    }).catch(e => console.warn('click-report failed', e));
+  }
+  */
+</script>
+</body>
+</html>
